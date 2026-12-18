@@ -2,7 +2,7 @@
 
 # Stage 1: compile src/*.ts to dist/*.js and keep only the production
 # dependencies. Everything in node_modules is plain JavaScript.
-FROM node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS build
+FROM node:24.24.0-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
@@ -18,7 +18,7 @@ RUN npm run build && npm prune --omit=dev
 # zlib comes up to 1.3.2-r1 (CVE-2026-85091). distroless/nodejs, the runtime
 # before, has no shell, but its Debian 13 packages (libc6, the gcc 14 runtime,
 # zlib1g) carry known vulnerabilities with no fixed version to move to.
-FROM node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+FROM node:24.24.0-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0
 RUN apk add --no-cache --upgrade 'zlib>=1.3.2-r1' && \
     rm -rf /usr/local/lib/node_modules /opt/yarn-* \
            /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
